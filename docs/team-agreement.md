@@ -42,15 +42,15 @@ first task: reserve a seat at an event.
 
 | Role | Member | Works in a pair with |
 | --- | --- | --- |
-| Releases and repository | TODO: name | TODO: name |
-| Content model and data | TODO: name | TODO: name |
-| The informational task | TODO: name | TODO: name |
-| The transactional task | TODO: name | TODO: name |
-| Design and accessibility | TODO: name | TODO: name |
-| Research and testing | TODO: name | TODO: name |
+| Releases and repository | Ilaria | Zeni |
+| Content model and data | Zeni | Ilaria |
+| The informational task | Elena | Ilaria |
+| The transactional task | Ειρήνη | Areti |
+| Design and accessibility | Areti | Ειρήνη |
+| Research and testing | Ilaria | Elena |
 
-- **How we share the roles:** TODO: "As the course's default for our team size", or how you do it differently, and why
-
+- **How we share the roles:** Our team has five members. Ilaria holds both Release and repository and Research and testing because our sixth member is no longer part of the team. Ειρήνη and Areti are the pair for our first task (transactional): booking a recording studio for a selected date and time. Elena and Ilaria are the pair for our second task: finding a recording studio that meets their equipment and budget requirements. 
+  
 ## How we communicate
 
 <table width="100%"><tr></tr><tr><td>
@@ -64,10 +64,10 @@ chat.
 
 </td></tr></table>
 
-- **Where we talk:** TODO: a chat, a call, in person
-- **How quickly we answer a teammate:** TODO:
-- **When and how long we meet:** TODO:
-- **Where we write down what we agreed:** TODO:
+- **Where we talk:** We use our Instagram group chat for all project-related communication
+- **How quickly we answer a teammate:** We aim to reply within one working day
+- **When and how long we meet:** We arrange team meetings 
+- **Where we write down what we agreed:** We record updates in our shared project documents
 
 ## How we decide
 
@@ -81,10 +81,10 @@ team. If we cannot agree in one meeting, the role holder decides and writes a de
 
 </td></tr></table>
 
-- **What a role holder decides alone:** TODO:
-- **What needs the pair:** TODO:
-- **What needs the whole team:** TODO:
-- **How we settle a disagreement, and when we write a decision record:** TODO:
+- **What a role holder decides alone:** A role holder can make routing decisions and inform the team
+- **What needs the pair:** Decisions directly affecting a user task or a specific area of work
+- **What needs the whole team:** Changes to the project brief, user tasks, and overall direction
+- **How we settle a disagreement, and when we write a decision record:** We discuss disagreements during a meeting. Important decisions are recorded in the shared documents. 
 
 ## When a pull request is done
 
@@ -109,7 +109,7 @@ The author of a pull request merges it when all of this is true:
 
 We ask a teammate for a review when the author is not sure of a change.
 
-TODO: keep this list or change it, add your own rules, then delete this line.
+Additional team rule: Before merging a change that affects a main user task, we check that the relevant functionality still works as expected. 
 
 ## The AI note
 
@@ -129,7 +129,7 @@ Every pull request has the section *AI note: what I asked AI, and what I checked
 heading. The note is one or two lines and has two parts: *What I asked AI* and *What I checked*. When
 no AI tool was used, the note says "No AI used".
 
-- **How we check what an AI tool wrote before we use it:** TODO:
+- **How we check what an AI tool wrote before we use it:** We review AI-generaed content, check that it meets the project requirements, and test the result on the preview before merging. We do not use Ai-generated solutions without understand and checking them.
 
 ## When someone stops contributing
 
@@ -145,9 +145,9 @@ and update this agreement.
 
 </td></tr></table>
 
-- **What counts as stopping for us:** TODO: for example no answer for a number of days, or a task left open after its date
-- **What the pair does first:** TODO:
-- **What the whole team does next:** TODO: with a new task and a date
+- **What counts as stopping for us:** No reply for three working days or a task remaining unfinished after its agreed deadline without an explanation
+- **What the pair does first:** The pair contacts the member directly to ask whether they need help or more time
+- **What the whole team does next:** The team discusses how to redistribute the unfinished work and agrees on a new task allocation and deadline
 - **How we record what happened:** We change this agreement when we share the roles or the work again.
 
 ## Agreed by
@@ -164,7 +164,8 @@ member. Update the agreement when a member leaves or joins, or when the roles ch
 
 | Member | Date |
 | --- | --- |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
+| Ilaria | 12/12/2026 |
+| Zeni | 12/12/2026 |
+| Elena | 12/12/2026 |
+| Ειρήνη | 12/12/2026 |
+| Areti |  12/12/2026 |
