@@ -30,10 +30,10 @@ made-up city library. It runs author talks, a reading group and story hours for 
 
 </td></tr></table>
 
-- **The promise:** TODO: [Your service] helps [who] to [do what], so that [what the organisation gets].
-- **Who runs it:** TODO:
-- **What it offers:** TODO:
-- **Real or made up:** TODO:
+- **The promise:** PodSpace helps podcasters find and reserve recording spaces that meet their needs, so that studio owners can reach potential customers and make better use of their spaces
+- **Who runs it:** PodSpace is a fictional online platform developed by a team of five students as part of a website development course
+- **What it offers:** It brings together podcast recording studios and allows users to explore available spaces, compare their equipment, facilities and prices, and book a recording session
+- **Real or made up:** PodSpace is ficional. All studio listings, avaiablity and bookings are test data.
 
 ## Its users
 
@@ -53,17 +53,18 @@ count them at two events.
 
 | Kind of user | What they come to do | What they have when it is done |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Independent podcasters | Find and book a recording studio that suits their needs | A suitable studio and a confirmed booking with the relevant details |
+| Podcast production teams | Compare studios by equipment, capacity, location and price before choosing one | Enough information to select a suitable recording space |
 
 | Comparable site (its address) | Date we looked | One thing we learned from it |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| https://rentasetpro.be/en | 12/10/2026 | Organising studios by location and production type, while showing equipment, capacity and prices, helps users compare spaces |
+| https://wheretopodcast.com/ | 12/10/2026 | Filters for equipment and availability help users narrow thir search, showing the booking steps and final price makes the process clearer |
 
 | What we do not know yet | How and when we will find out |
 | --- | --- |
-| TODO: | TODO: |
+| Which equipment users consider essential when choosing a podcast studio | Ask potential users during the initial research and usability testing |
+| Whether users prioritise location, equipment or price when searching | Observe users completing the studio-search task during the first usability tests |
 
 ## The two tasks, ranked
 
@@ -88,16 +89,16 @@ tells the library how many people are coming.
 
 </td></tr></table>
 
-1. **Task 1 (the primary task):** TODO: the task, as an action
-   - **Type:** TODO: informational, transactional, application or platform
-   - **Outcome:** TODO: what the user has when it is done
-   - **When it fails:** TODO: what users lose
-2. **Task 2:** TODO: the task, as an action
-   - **Type:** TODO: informational, transactional, application or platform
-   - **Outcome:** TODO: what the user has when it is done
-   - **When it fails:** TODO: what users lose
+1. **Task 1 (the primary task):** A podcaster books a recording studio for a selected date and time
+   - **Type:** Transactional
+   - **Outcome:** The booking is saved, the user receives a confirmation and can see the studio, date, time and price
+   - **When it fails:** The user cannot secure a recording space for the intended session, and the studio misses a potential booking
+2. **Task 2:** A podcaster finds a recording studio that meets their equipment and budget requirements
+   - **Type:** Informational
+   - **Outcome:** The user can identify suitable studios and understand their equipment, facilities and prices
+   - **When it fails:** The user may choose an unsuitable studio or spend more time searching elsewhere
 
-**Why task 1 must work first:** TODO: two or three sentences
+**Why task 1 must work first:** Booking is the primary purpose of PodSpace because it allows users to secure a recording space. If users can find studios but cannot complete a booking, the platform does not fulfill its main purpose. Finding and comparing studios is important, but booking must work first. 
 
 ## Constraints
 
@@ -114,7 +115,7 @@ people, time and budget. If you have nothing to add, write "None".
 - Test data only: made-up names, e-mail addresses and bookings, never real personal data.
 - No payments.
 - Free plans only.
-- TODO: add any other constraint your project has, or write "None".
+- None
 
 ## Not in this version
 
@@ -131,5 +132,6 @@ events are full more than a week before they take place.
 
 | Left out | Why | We look at it again when |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Online payments | The course does not allow payments | The platform is developed beyond the course project as a real commercial service |
+| User registration and login | They are not essential to demonstrate the two main user tasks within the project scope | users need to manage their booking across different devices |
+
