@@ -22,9 +22,8 @@ export const metadata: Metadata = {
   // after it (src/content/campus-cycle.ts, SITE_TITLE).
   title: SITE_TITLE,
   description:
-    'Campus Cycle: bicycle maintenance workshops and a repair clinic at the college. A fictional example site for the course Building better websites.',
+  'PodSpace helps podcasters find and book recording studios in Gent, Belgium.',
 }
-
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={hanken.variable}>
