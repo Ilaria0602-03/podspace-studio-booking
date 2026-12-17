@@ -7,7 +7,7 @@ import { positiveInteger } from './fields'
 /**
  * A time slot's start, written the way people in Brussels read it, for example "10 Oct 2026, 15:00".
  * The database stores every time in UTC (world time), which is one or two hours behind Brussels, so
- * showing the stored value as it is would put every clinic slot at the wrong hour.
+ *  * showing the stored value as it is would put every studio session at the wrong hour.
  */
 export function brusselsTime(startsAt: string | Date | null | undefined): string {
   const date = new Date(startsAt ?? Number.NaN)
@@ -15,7 +15,7 @@ export function brusselsTime(startsAt: string | Date | null | undefined): string
   return new Intl.DateTimeFormat('en-GB', { timeZone: SITE_TIME_ZONE, dateStyle: 'medium', timeStyle: 'short' }).format(date)
 }
 
-// One bookable half hour of a clinic.
+// One bookable recording session at a studio.
 export const TimeSlots: CollectionConfig = {
   slug: 'timeSlots',
   admin: {
@@ -34,7 +34,7 @@ export const TimeSlots: CollectionConfig = {
       ),
     ],
     beforeChange: [
-      requireExistingRelation('clinic', 'clinics', 'This clinic no longer exists. Choose another clinic.'),
+      requireExistingRelation('clinic', 'clinics', 'This studio no longer exists. Choose another studio.'),
       preventCapacityReduction,
     ],
     afterRead: [
@@ -48,7 +48,7 @@ export const TimeSlots: CollectionConfig = {
     ],
   },
   fields: [
-    // One-to-many: every time slot belongs to exactly one clinic. Stored here.
+    // One-to-many: every time slot belongs to exactly one recording studio. Stored here.
     {
       name: 'clinic',
       type: 'relationship',
@@ -77,7 +77,7 @@ export const TimeSlots: CollectionConfig = {
       min: 1,
       validate: positiveInteger,
       admin: {
-        description: 'How many bicycles can be booked in this time slot. The clinic takes 2.',
+        description: 'Maximum number of recording sessions that can be booked in this time slot.',
       },
     },
     // Not stored: worked out from startsAt every time a time slot is read, for the list in /admin.
