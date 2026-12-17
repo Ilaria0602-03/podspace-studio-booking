@@ -218,7 +218,7 @@ export interface Page {
   id: number;
   title: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example studio-a. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   intro?: string | null;
@@ -248,7 +248,7 @@ export interface Clinic {
   id: number;
   name: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example studio-a. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   day: 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
@@ -281,7 +281,7 @@ export interface TimeSlot {
   clinic: number | Clinic;
   startsAt: string;
   /**
-   * How many bicycles can be booked in this time slot. The clinic takes 2.
+   * Maximum number of recording sessions that can be booked in this time slot.
    */
   places: number;
   label?: string | null;
