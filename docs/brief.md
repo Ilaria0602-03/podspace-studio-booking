@@ -1,5 +1,5 @@
 # Project brief
-
+Written by: Ilaria, Zeni, Elena, Ειρήνη and Areti
 The short description of your site: who it is for and what it does. Its reader has never seen your
 site, so write what a stranger needs to understand it. Keep the brief
 to one page; the details belong in `docs/requirements.md`.
@@ -59,7 +59,7 @@ count them at two events.
 | Comparable site (its address) | Date we looked | One thing we learned from it |
 | --- | --- | --- |
 | https://rentasetpro.be/en | 12/10/2026 | Organising studios by location and production type, while showing equipment, capacity and prices, helps users compare spaces |
-| https://wheretopodcast.com/ | 12/10/2026 | Filters for equipment and availability help users narrow thir search, showing the booking steps and final price makes the process clearer |
+| https://wheretopodcast.com/ | 12/10/2026 | Filters for equipment and availability help users narrow their search, showing the booking steps and final price makes the process clearer |
 
 | What we do not know yet | How and when we will find out |
 | --- | --- |
@@ -115,7 +115,7 @@ people, time and budget. If you have nothing to add, write "None".
 - Test data only: made-up names, e-mail addresses and bookings, never real personal data.
 - No payments.
 - Free plans only.
-- None
+- The project is developed by a student team with limited time, technical experience and no budget for paid software or services.
 
 ## Not in this version
 
@@ -133,5 +133,5 @@ events are full more than a week before they take place.
 | Left out | Why | We look at it again when |
 | --- | --- | --- |
 | Online payments | The course does not allow payments | The platform is developed beyond the course project as a real commercial service |
-| User registration and login | They are not essential to demonstrate the two main user tasks within the project scope | users need to manage their booking across different devices |
+| User registration and login | They are not essential to demonstrate the two main user tasks within the project scope | users need to manage their bookings across different devices |
 
