@@ -1,7 +1,6 @@
-// The home page. It shows what a user comes to do: book the repair clinic. Everything on it comes from
-// the records editors keep in /admin (the home page's title and intro, the clinic, and the pricing rule
-// in the Site facts global), never from a copy typed here, so a fact changed in /admin is right on
-// every page at once.
+// The home page helps users discover recording studios and book a podcast session.
+// Its content comes from records managed in /admin, including the home page title and intro,
+// studio details, and the pricing rule in the Site facts global.
 import { getPayload } from 'payload'
 import { ButtonLink } from '@/components/site/ButtonLink'
 import { Hero } from '@/components/site/Hero'
@@ -24,7 +23,7 @@ export default async function HomePage() {
   // One after the other, not all at once: simple to read, and quick enough for a page this small.
   const home = (await payload.find({ collection: 'pages', where: { slug: { equals: 'home' } }, limit: 1 })).docs[0]
   const picture = (await payload.find({ collection: 'media', where: { filename: { contains: HOME_IMAGE } }, limit: 1 })).docs[0]
-  // The newest clinic: the one a user can book now.
+  // The newest recording studio: the one a user can book now.
   const clinic = (await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 1 })).docs[0]
   // The facts several pages share, such as the pricing rule (src/globals/SiteFacts.ts).
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
@@ -37,15 +36,15 @@ export default async function HomePage() {
         image={imageFrom(picture)}
         actions={
           <ButtonLink href={clinic ? `/clinics/${clinic.slug}` : '/clinics'} size="lg">
-            Repair clinic
+            Explore studios
           </ButtonLink>
         }
       />
 
-      <section aria-labelledby="clinic" className="grid gap-block">
+      <section aria-labelledby="studios" className="grid gap-block">
         <div className="framed grid content-start gap-4 p-6 offset-coral sm:p-8">
-          <Badge tone="coral">Let us fix it</Badge>
-          <h2 id="clinic" className="text-2xl">Repair clinic</h2>
+          <Badge tone="coral">Find your sound</Badge>
+<h2 id="studios" className="text-2xl">Featured recording studio</h2>
           {clinic ? (
             <>
               <p className="font-semibold">{clinic.name} · {formatWhen(clinic)}</p>
@@ -54,8 +53,8 @@ export default async function HomePage() {
             </>
           ) : (
             <>
-              <p className="font-semibold">The repair clinic opens soon</p>
-              <p>When it opens, you can book a time slot here and bring your bicycle for a check or a repair.</p>
+              <p className="font-semibold">Our recording studios are coming soon</p>
+<p>Studio details and booking availability will appear here shortly.</p>
             </>
           )}
         </div>

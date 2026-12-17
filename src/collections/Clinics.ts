@@ -3,7 +3,7 @@ import { publicContent } from '../access'
 import { checkUniqueSlug, preventDependentDeletion } from '../lib/modelIntegrity'
 import { day, slug, startTime } from './fields'
 
-// The Saturday repair clinic: when and where it happens. Its bookable times are in Time Slots.
+// A recording studio: its details and bookable time slots.
 export const Clinics: CollectionConfig = {
   slug: 'clinics',
   admin: {
@@ -16,7 +16,7 @@ export const Clinics: CollectionConfig = {
       preventDependentDeletion(
         'timeSlots',
         'clinic',
-        'This clinic still has time slots. Open Time Slots and move each one to another clinic or delete it (move or delete a slot\'s bookings first). Then delete the clinic.',
+        'This studio still has time slots. Open Time Slots and move each one to another studio or delete it (move or delete a slot\'s bookings first). Then delete the studio.',
       ),
     ],
   },
@@ -45,10 +45,10 @@ export const Clinics: CollectionConfig = {
         description: 'If your course gave you a personal code for warm-up 4, put it in this summary.',
       },
     },
-    // Add new clinic fields here, above the time slots list, so they also show above it in /admin.
+    // Add new studio fields here, above the time slots list, so they also show above it in /admin.
 
-    // The reverse side (a join) of the one-to-many: one clinic has many time slots. The link is stored
-    // once, in each time slot's "clinic" field.
+    // The reverse side (a join) of the one-to-many: one studio has many time slots. The link is stored
+// once, in each time slot's "clinic" field.
     {
       name: 'timeSlots',
       type: 'join',
