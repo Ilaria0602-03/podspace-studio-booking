@@ -127,6 +127,18 @@ export default async function ClinicPage({ params }: Props) {
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2">
             <dt className="text-ink-soft">When</dt>
             <dd className="font-semibold">{formatWhen(clinic)}</dd>
+            {clinic.capacity != null && (
+              <>
+                <dt className="text-ink-soft">Capacity</dt>
+                <dd className="font-semibold">{clinic.capacity} people</dd>
+              </>
+            )}
+            {clinic.hourlyPrice != null && (
+              <>
+                <dt className="text-ink-soft">Hourly price</dt>
+                <dd className="font-semibold">€{clinic.hourlyPrice.toFixed(2)}/hour</dd>
+              </>
+            )}
             {facts.place && (
               <>
                 <dt className="text-ink-soft">Place</dt>

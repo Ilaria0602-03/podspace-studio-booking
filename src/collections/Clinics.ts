@@ -48,7 +48,18 @@ export const Clinics: CollectionConfig = {
       },
     },
     // Add new studio fields here, above the time slots list, so they also show above it in /admin.
-
+    {
+      name: 'capacity',
+      type: 'number',
+      min: 1,
+      admin: { description: 'Maximum number of people in the studio.' },
+    },
+    {
+      name: 'hourlyPrice',
+      type: 'number',
+      min: 0,
+      admin: { description: 'Price per hour in euros.' },
+    },
     // The reverse side (a join) of the one-to-many: one studio has many time slots. The link is stored
     // once, in each time slot's "clinic" field.
     {
