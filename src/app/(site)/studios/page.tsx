@@ -19,8 +19,16 @@ export const metadata: Metadata = {
 
 export default async function ClinicsPage() {
   const payload = await getPayload({ config })
-  const studios = (await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 20 })).docs
-  const picture = (await payload.find({ collection: 'media', where: { filename: { contains: STUDIO_IMAGE } }, limit: 1 })).docs[0]
+  const studios = (
+    await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 20 })
+  ).docs
+  const picture = (
+    await payload.find({
+      collection: 'media',
+      where: { filename: { contains: STUDIO_IMAGE } },
+      limit: 1,
+    })
+  ).docs[0]
 
   return (
     <div className="pb-6">
@@ -38,10 +46,17 @@ export default async function ClinicsPage() {
         <ul className="grid max-w-3xl gap-block">
           {studios.map((studio) => (
             <li key={studio.id} className="grid">
-              <FramedCard title={studio.name} href={`/clinics/${studio.slug}`} accent="coral" headingLevel="h2">
+              <FramedCard
+                title={studio.name}
+                href={`/studios/${studio.slug}`}
+                accent="coral"
+                headingLevel="h2"
+              >
                 <p className="font-semibold">{formatWhen(studio)}</p>
                 <p>{studio.summary}</p>
-                <ButtonLink href={`/clinics/${studio.slug}`} className="w-fit">View studio details</ButtonLink>
+                <ButtonLink href={`/studios/${studio.slug}`} className="w-fit">
+                  View studio details
+                </ButtonLink>
               </FramedCard>
             </li>
           ))}
