@@ -34,7 +34,9 @@ This document describes the planned content model and site structure.
 
 **Our many-to-many:** A recording studio can have several pieces of equipment, and each piece of equipment can be available in several studios. Studio detail pages show the equipment available, while equipment detail pages show the studios offering it.
 
-**Our drawing:** The content model diagram will be added before the final submission.
+**Our drawing:**
+
+![Our content model](content-model.png)
 
 ## Sitemap
 
