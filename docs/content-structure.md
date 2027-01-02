@@ -3,28 +3,26 @@
 Written by: Zeni (2jk7sr)
 Project: PodSpace
 
-This document describes the planned content model and site structure.
-
 ## Content inventory
 
 | Content | User question | Source | Kept up to date by | Pages | Status |
 | --- | --- | --- | --- | --- | --- |
-| Studio names and descriptions | Which studio suits my recording needs? | Fictional studio records | Content editor | Home, Recording Studios, Studio details | written |
-| Studio location and facilities | Where is the studio and what facilities does it offer? | Studio records | Content editor | Recording Studios, Studio details | to write |
+| Studio names and descriptions | Which studio suits my recording needs? | Studio records | Content editor | Home, Recording Studios, Studio details | written |
+| Studio location and facilities | Where is the studio and what facilities does it offer? | Studio records | Content editor | Recording Studios, Studio details | planned |
 | Capacity and hourly price | How many people can fit and how much does it cost? | Studio records | Content editor | Studio details | checked locally |
-| Equipment | What recording equipment is available? | Equipment records | Content editor | Studio details, Equipment details | to write |
-| Available time slots | When can I record? | Time slot records | Studio administrator | Studio details | to write |
-| Booking details and total price | What am I booking and how much will it cost? | Booking records | Booking system | Studio details, Confirmation | to write |
+| Equipment | What recording equipment is available? | Equipment records | Content editor | Studio details, Equipment details | checked locally |
+| Available time slots | When can I record? | Time slot records | Studio administrator | Studio details | further testing needed |
+| Booking details and total price | What am I booking and how much will it cost? | Booking records | Booking system | Studio details, Confirmation | further development needed |
 | Studio information and contact details | What is PodSpace and how can I contact it? | Project information | Content editor | About, Contact | written |
 
 ## Content model
 
-| Collection | Its fields |
-| --- | --- |
-| Recording Studios (clinics) | Name, slug, summary, day, start time, end time, capacity, hourly price, location, facilities, equipment, time slots |
-| Equipment | Name, slug, description, related studios |
-| Time Slots | Recording studio, start date and time, duration, available booking places, related bookings |
-| Bookings | Time slot, name, email, note, booking reference, session duration, total price |
+| Collection | Implemented fields | Additional planned fields |
+| --- | --- | --- |
+| Recording Studios (clinics) | Name, slug, summary, day, start time, end time, capacity, hourly price, equipment, time slots | Location, facilities |
+| Equipment | Name, slug, description, related studios | None |
+| Time Slots | Recording studio, start date and time, booking places, label, related bookings | Duration |
+| Bookings | Time slot, name, email, note, request ID, optional member relationship | Booking reference, session duration, total price |
 
 | Relation between | One-to-many or many-to-many |
 | --- | --- |
@@ -36,23 +34,25 @@ This document describes the planned content model and site structure.
 
 **Our drawing:**
 
+The diagram represents the proposed content model, including planned fields.
+
 ![Our content model](content-model.png)
 
 ## Sitemap
 
 | Page | Address | Its job | Leads to |
 | --- | --- | --- | --- |
-| Home | / | Introduce PodSpace | Recording Studios, Studio details, About, Contact |
-| Recording Studios | /studios | Browse and filter studios | Studio details |
-| Studio details | /studios/<slug> | Show studio information and allow bookings | Equipment details, Confirmation |
-| Equipment details | /equipment/<slug> | Describe equipment and show related studios | Studio details |
-| About | /about | Explain the purpose of PodSpace | Recording Studios |
-| Contact | /contact | Provide contact information | Home |
+| Home | `/` | Introduce PodSpace | Recording Studios, Studio details, About, Contact |
+| Recording Studios | `/studios` | Browse and filter studios | Studio details |
+| Studio details | `/studios/<slug>` | Show studio information and allow bookings | Equipment details, Confirmation |
+| Equipment details | `/equipment/<slug>` | Describe equipment and show related studios | Studio details |
+| About | `/about` | Explain the purpose of PodSpace | Recording Studios |
+| Contact | `/contact` | Provide contact information | Home |
 
 | Page that does not count | Address |
 | --- | --- |
-| Confirmation page | /studios/<slug>/booked |
-| Privacy page | /privacy |
+| Confirmation page | `/studios/<slug>/booked` |
+| Privacy page | `/privacy` |
 | Not-found page | Any non-existent address |
 
 ## Navigation labels
@@ -78,3 +78,9 @@ This document describes the planned content model and site structure.
 3. Browse the matching studios and select View studio details.
 4. Review the studio information and equipment.
 5. Choose a studio that meets the recording requirements.
+
+## Implementation status
+
+R2, R4, R5 and R6 have been implemented, tested locally and submitted in pull requests #5, #8, #7 and #9.
+
+Online data entry and preview verification are pending access to the online Payload CMS and Vercel previews.
