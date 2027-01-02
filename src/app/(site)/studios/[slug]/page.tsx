@@ -7,6 +7,7 @@
 import { randomUUID } from 'node:crypto'
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import { cache } from 'react'
@@ -32,7 +33,7 @@ const findClinic = cache(async (slug: string) => {
   const found = await payload.find({
     collection: 'clinics',
     where: { slug: { equals: slug } },
-    depth: 0,
+    depth: 1,
     limit: 1,
     joins: false,
   })
@@ -155,6 +156,22 @@ export default async function ClinicPage({ params }: Props) {
             </h2>
             <p className="max-w-(--container-reading)">{clinic.summary}</p>
           </section>
+          {(clinic.equipment ?? []).length > 0 && (
+            <section aria-labelledby="equipment" className="grid gap-3">
+              <h2 id="equipment" className="text-2xl">
+                Equipment
+              </h2>
+              <ul className="grid gap-1">
+                {(clinic.equipment ?? []).map((item) =>
+                  typeof item === 'object' ? (
+                    <li key={item.id}>
+                      <Link href={`/equipment/${item.slug}`}>{item.name}</Link>
+                    </li>
+                  ) : null,
+                )}
+              </ul>
+            </section>
+          )}
 
           <section aria-labelledby="book" className="framed grid gap-5 p-5 offset-coral sm:p-8">
             <h2 id="book" className="text-2xl">

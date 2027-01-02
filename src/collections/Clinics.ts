@@ -60,6 +60,12 @@ export const Clinics: CollectionConfig = {
       min: 0,
       admin: { description: 'Price per hour in euros.' },
     },
+    {
+      name: 'equipment',
+      type: 'relationship',
+      relationTo: 'equipment',
+      hasMany: true,
+    },
     // The reverse side (a join) of the one-to-many: one studio has many time slots. The link is stored
     // once, in each time slot's "clinic" field.
     {

@@ -89,6 +89,9 @@ export interface Config {
     timeSlots: {
       bookings: 'bookings';
     };
+    equipment: {
+      studios: 'clinics';
+    };
   };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
@@ -274,8 +277,29 @@ export interface Clinic {
    * Price per hour in euros.
    */
   hourlyPrice?: number | null;
+  equipment?: (number | Equipment)[] | null;
   timeSlots?: {
     docs?: (number | TimeSlot)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "equipment".
+ */
+export interface Equipment {
+  id: number;
+  name: string;
+  /**
+   * The last part of the web address, for example studio-a. Use lowercase letters, digits and hyphens.
+   */
+  slug: string;
+  description?: string | null;
+  studios?: {
+    docs?: (number | Clinic)[];
     hasNextPage?: boolean;
     totalDocs?: number;
   };
@@ -355,21 +379,6 @@ export interface Member {
     | null;
   password?: string | null;
   collection: 'members';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "equipment".
- */
-export interface Equipment {
-  id: number;
-  name: string;
-  /**
-   * The last part of the web address, for example studio-a. Use lowercase letters, digits and hyphens.
-   */
-  slug: string;
-  description?: string | null;
-  updatedAt: string;
-  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -562,6 +571,7 @@ export interface ClinicsSelect<T extends boolean = true> {
   summary?: T;
   capacity?: T;
   hourlyPrice?: T;
+  equipment?: T;
   timeSlots?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -601,6 +611,7 @@ export interface EquipmentSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   description?: T;
+  studios?: T;
   updatedAt?: T;
   createdAt?: T;
 }

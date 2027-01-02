@@ -13,5 +13,6 @@ export const Equipment: CollectionConfig = {
     { name: 'name', type: 'text', required: true },
     slug,
     { name: 'description', type: 'textarea' },
+    { name: 'studios', type: 'join', collection: 'clinics', on: 'equipment' },
   ],
 }
