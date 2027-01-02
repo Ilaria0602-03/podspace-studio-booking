@@ -74,6 +74,7 @@ export interface Config {
     clinics: Clinic;
     timeSlots: TimeSlot;
     bookings: Booking;
+    equipment: Equipment;
     throttle: Throttle;
     members: Member;
     'payload-kv': PayloadKv;
@@ -88,6 +89,9 @@ export interface Config {
     timeSlots: {
       bookings: 'bookings';
     };
+    equipment: {
+      studios: 'clinics';
+    };
   };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
@@ -96,6 +100,7 @@ export interface Config {
     clinics: ClinicsSelect<false> | ClinicsSelect<true>;
     timeSlots: TimeSlotsSelect<false> | TimeSlotsSelect<true>;
     bookings: BookingsSelect<false> | BookingsSelect<true>;
+    equipment: EquipmentSelect<false> | EquipmentSelect<true>;
     throttle: ThrottleSelect<false> | ThrottleSelect<true>;
     members: MembersSelect<false> | MembersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -264,8 +269,37 @@ export interface Clinic {
    * If your course gave you a personal code for warm-up 4, put it in this summary.
    */
   summary: string;
+  /**
+   * Maximum number of people in the studio.
+   */
+  capacity?: number | null;
+  /**
+   * Price per hour in euros.
+   */
+  hourlyPrice?: number | null;
+  equipment?: (number | Equipment)[] | null;
   timeSlots?: {
     docs?: (number | TimeSlot)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "equipment".
+ */
+export interface Equipment {
+  id: number;
+  name: string;
+  /**
+   * The last part of the web address, for example studio-a. Use lowercase letters, digits and hyphens.
+   */
+  slug: string;
+  description?: string | null;
+  studios?: {
+    docs?: (number | Clinic)[];
     hasNextPage?: boolean;
     totalDocs?: number;
   };
@@ -405,6 +439,10 @@ export interface PayloadLockedDocument {
         value: number | Booking;
       } | null)
     | ({
+        relationTo: 'equipment';
+        value: number | Equipment;
+      } | null)
+    | ({
         relationTo: 'throttle';
         value: number | Throttle;
       } | null)
@@ -531,6 +569,9 @@ export interface ClinicsSelect<T extends boolean = true> {
   startTime?: T;
   endTime?: T;
   summary?: T;
+  capacity?: T;
+  hourlyPrice?: T;
+  equipment?: T;
   timeSlots?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -559,6 +600,18 @@ export interface BookingsSelect<T extends boolean = true> {
   note?: T;
   member?: T;
   requestId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "equipment_select".
+ */
+export interface EquipmentSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  description?: T;
+  studios?: T;
   updatedAt?: T;
   createdAt?: T;
 }

@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils'
 
 const LINKS = [
   { href: '/', label: 'Home' },
-  { href: '/clinics', label: 'Recording Studios' },
+  { href: '/studios', label: 'Recording Studios' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ]
@@ -34,7 +34,13 @@ function currentFor(href: string, pathname: string): 'page' | 'true' | undefined
   return undefined
 }
 
-export function MainNav({ account = false, loggedIn = false }: { account?: boolean; loggedIn?: boolean }) {
+export function MainNav({
+  account = false,
+  loggedIn = false,
+}: {
+  account?: boolean
+  loggedIn?: boolean
+}) {
   const pathname = usePathname() ?? ''
   const links = account ? [...LINKS, loggedIn ? ACCOUNT_LINK : LOGIN_LINK] : LINKS
   return (
